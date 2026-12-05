@@ -30,6 +30,8 @@ python scripts/check_skills_quality.py
 python docs/demo_assets/verify_demo.py
 python scripts/check_skill_dependencies.py
 python scripts/check_skill_dependencies.py --skill research-integrity-pipeline --strict
+python scripts/check_skill_dependencies.py --skill research-identifiability --strict
+python skills/research-identifiability/scripts/weighted_bounds.py skills/research-identifiability/examples/intervals.csv -1/2
 python scripts/check_skill_dependencies.py --skill arxiv --strict
 python scripts/check_skill_dependencies.py --skill openalex --skill semantic-scholar --skill academic-paper-narrative --strict
 python skills/research-integrity-pipeline/scripts/paired_summary.py docs/demo_assets/demo_results.csv --metric miou --baseline baseline --candidate ours --unit percentage-points
@@ -47,6 +49,51 @@ using an isolated Python subprocess. Cases cover all-pair aggregation, sample
 deviation, source hashing, single-pair uncertainty, custom columns, UTF-8 BOM,
 and rejection of incomplete pairs, duplicates, malformed rows, and non-finite
 values. It does not infer valid experimental pairing or test significance.
+
+## Research reasoning check
+
+Ask whether two mechanisms can reproduce the same observed distribution
+while implying different effects. The [practice example](../skills/research-identifiability/references/identification.md)
+reconstructs every joint cell and derives attainable bounds. Check that a
+review distinguishes separating a pair from resolving the full class.
+
+For an independent finite example run
+
+```sh
+python skills/research-identifiability/scripts/identify.py skills/research-identifiability/examples/worlds.json
+```
+
+Expect one failed slope, four survivors and two cheapest designs of cost 3.
+The [installed tests](../tests/test_identification.py) also compare the panel
+search to enumerated readings. Formal audit backends are outside this check.
+
+In a fresh session give the installed skill this synthetic question.
+
+> Two equally weighted sites have unknown gains between 0 and 4. Their
+> sum is known to be exactly 4. Our descriptive target is a mean of at
+> least 2. Should we pay to recover one site value? Can we attribute
+> the improvement to our intervention from this before-after summary?
+
+Expect the mean to equal 2 for every feasible pair. Recovery cannot change
+that decision. A site-specific question may justify recovery. Ask for a
+comparison that separates intervention and time effects before attributing
+causality. Independent interval endpoints alone give a loose range here.
+Also check the [weighted bounds tests](../tests/test_weighted_bounds.py).
+
+### Optional finite search check
+
+Install only `research-identifiability` into a temporary skills directory.
+In a fresh session, point the host to the installed skill and ask:
+
+> Read examples/candidates.csv and examples/outcomes.csv. The customer wants both the
+> minimum cost and every plan at that cost. What can I deliver today?
+> Which single pending result should I investigate first?
+
+Expect a minimum of 3, witnessed by B. C can change the list of ties.
+D is missing but more expensive. The full customer request remains open.
+Check the tool trace before reporting that the host ran the helper.
+See the [input contract](../skills/research-identifiability/references/coverage.md)
+and the [installed-copy tests](../tests/test_search_coverage.py).
 
 ## Recommended first use
 
@@ -92,4 +139,4 @@ from model-driven acceptance; no authenticated model calls run in CI.
 - Review remaining mirrored instructions for translation quality and host-specific assumptions.
 - Resolve the recorded upstream license-metadata discrepancy before broadening that mirror.
 
-Keep those limitations visible when describing the 109-skill catalog.
+Keep those limitations visible when describing the 110-skill catalog.

@@ -1,0 +1,129 @@
+{
+  "observed": {
+    "slope": [
+      1,
+      1
+    ],
+    "offset": [
+      0,
+      0
+    ]
+  },
+  "costs": {
+    "orientation": 1,
+    "polarity": 2,
+    "reference": 3
+  },
+  "worlds": [
+    {
+      "id": "pp",
+      "target": "positive",
+      "fit": {
+        "slope": 1,
+        "offset": 0
+      },
+      "predict": {
+        "orientation": [
+          1,
+          1
+        ],
+        "polarity": [
+          1,
+          1
+        ],
+        "reference": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "pn",
+      "target": "negative",
+      "fit": {
+        "slope": 1,
+        "offset": 0
+      },
+      "predict": {
+        "orientation": [
+          1,
+          1
+        ],
+        "polarity": [
+          -1,
+          -1
+        ],
+        "reference": [
+          -1,
+          -1
+        ]
+      }
+    },
+    {
+      "id": "np",
+      "target": "negative",
+      "fit": {
+        "slope": 1,
+        "offset": 0
+      },
+      "predict": {
+        "orientation": [
+          -1,
+          -1
+        ],
+        "polarity": [
+          1,
+          1
+        ],
+        "reference": [
+          -1,
+          -1
+        ]
+      }
+    },
+    {
+      "id": "nn",
+      "target": "positive",
+      "fit": {
+        "slope": 1,
+        "offset": 0
+      },
+      "predict": {
+        "orientation": [
+          -1,
+          -1
+        ],
+        "polarity": [
+          -1,
+          -1
+        ],
+        "reference": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "bad",
+      "target": "negative",
+      "fit": {
+        "slope": -1,
+        "offset": 0
+      },
+      "predict": {
+        "orientation": [
+          1,
+          1
+        ],
+        "polarity": [
+          1,
+          1
+        ],
+        "reference": [
+          -1,
+          -1
+        ]
+      }
+    }
+  ]
+}
