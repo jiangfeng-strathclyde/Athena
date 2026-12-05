@@ -1307,6 +1307,15 @@
     "mirror_reason": "self-authored, MIT declared in frontmatter"
   },
   {
+    "name": "research-identifiability",
+    "source": "original",
+    "version": "1.0.0",
+    "installUrl": null,
+    "enabled": true,
+    "mirrored": true,
+    "mirror_reason": "Original community contribution, MIT declared in frontmatter"
+  },
+  {
     "name": "research-integrity-pipeline",
     "source": "original",
     "version": "1.0.0",

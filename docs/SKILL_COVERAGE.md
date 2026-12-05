@@ -1,4 +1,6 @@
-# SKILL_COVERAGE · 109 A mirror skill to cover maps
+# Skill coverage
+
+The live catalog has 110 skills. The [research methods skill](../skills/research-identifiability/SKILL.md) covers competing explanations, counterexamples, identifiability and experimental choice. Offline checks cover weighted bounds, finite searches and fixed measurement panels.
 
 > Snapshot:2026-11-09。Permission and signature [`../skills/NOTICE.md`](../skills/NOTICE.md)；
 > Only non-recorded entries listed are available. [`../clone-kit/SKILL_QUEUE.md`](../clone-kit/SKILL_QUEUE.md)。

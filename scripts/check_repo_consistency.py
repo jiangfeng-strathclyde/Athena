@@ -19,8 +19,8 @@ MANIFEST = ROOT / "clone-kit" / "MANIFEST.json"
 DEMO_CSV = ROOT / "docs" / "demo_assets" / "demo_results.csv"
 TRANSPARENCY = ROOT / "docs" / "TRANSPARENCY_LOG.md"
 
-EXPECTED_SKILL_DIRS = 109
-EXPECTED_MANIFEST_ENTRIES = 199
+EXPECTED_SKILL_DIRS = 110
+EXPECTED_MANIFEST_ENTRIES = 200
 TRIPLE = ["citation-audit", "paper-claim-audit", "experiment-audit"]
 BLOCKED = ["deepxiv", "paper-compile", "paper-poster-html"]
 
@@ -45,6 +45,16 @@ def main():
     n = len(skill_dirs)
     check(f"skills/ directory count == {EXPECTED_SKILL_DIRS}", n == EXPECTED_SKILL_DIRS, f"actual={n}")
     check(f"README declares {EXPECTED_SKILL_DIRS} research skills", declares_skill_count(readme))
+    for path, keys in [
+        (ROOT / ".codex-plugin/plugin.json", ["interface"]),
+        (ROOT / "plugin.json", ["extensions", "com.openai", "interface"]),
+    ]:
+        interface = json.loads(path.read_text(encoding="utf-8"))
+        for key in keys:
+            interface = interface[key]
+        description = interface["longDescription"]
+        check(f"{path.relative_to(ROOT)} declares the live catalog size",
+              re.search(rf"\b{n} reusable skills\b", description), description)
     for svg in ["assets/hero.svg", "assets/social-preview.svg"]:
         text = (ROOT / svg).read_text(encoding="utf-8")
         check(f"{svg} declares {EXPECTED_SKILL_DIRS} research skills", declares_skill_count(text))
