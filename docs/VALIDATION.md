@@ -93,3 +93,17 @@ from model-driven acceptance; no authenticated model calls run in CI.
 - Resolve the recorded upstream license-metadata discrepancy before broadening that mirror.
 
 Keep those limitations visible when describing the 109-skill catalog.
+
+## Scientific figure adaptation
+
+The paper-figure and figure-spec workflows are self-contained local adaptations.
+Both pass the strict packaging scan. The SVG helper is tested for relationship
+metadata, live labels, image objects and failure paths from an isolated copy.
+It does not render or independently validate scientific truth.
+
+Run python -m unittest discover -s tests -p test_figure_svg_audit.py -v, then
+python scripts/check_skill_dependencies.py --skill paper-figure --skill figure-spec --strict.
+
+See [the synthetic reproduction](figure-design-demo/README.md) for actual SVG,
+PDF and PNG generation. Renderer inspection and numerical reproduction are
+separate checks. External image models and journal acceptance were not tested.

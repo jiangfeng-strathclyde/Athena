@@ -18,6 +18,7 @@ or report them when unavailable, and never fabricate a result.
 | Run experiments | experiment-plan → run-experiment / experiment-queue → monitor-experiment → analyze-results → result-to-claim | Results dashboard and supported claims |
 | Develop a proof | formula-derivation → proof-writer → proof-checker → optional lean-formalize | Assumptions, derivation, and verification |
 | Prepare a talk or poster | paper-slides / paper-talk → slides-polish (ext) → paper-poster-html | Slides, notes, or poster |
+| Design or revise scientific figures | paper-figure for measured panels; figure-spec for editable diagrams; combine their sources for multi-panel figures | Reproducible plots, editable source, relationship check and final-size review |
 | Build an explorable paper | explorable-paper → research-integrity-pipeline | Offline interactive HTML, provenance note, and validation report |
 | Prepare a patent or grant | invention-structuring → claims-drafting → specification-writing → jurisdiction-format; grant-proposal | Application draft |
 
