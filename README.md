@@ -106,6 +106,12 @@ After either setup, describe the outcome you want:
 | Your constraints | Explicit trade-offs and approval points | Work that stays under your control |
 
 Athena includes **110 reusable research skills** for literature review, experiment design, scientific writing, explorable papers, figures, citation checks, rebuttals, patents, grants, and more.
+
+For scientific figures, use the adapted paper-figure and figure-spec workflows.
+They preserve measured data and explicit diagram relationships, with a
+[synthetic reproduction](docs/figure-design-demo/README.md) and an offline SVG
+structure checker. External figure-generation services are optional.
+
 Its core integrity checks are `citation-audit`, `paper-claim-audit`, and
 `experiment-audit`. These specialized workflows require their documented
 support files and reviewer backends; their presence in the catalog is not a
