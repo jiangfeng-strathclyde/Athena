@@ -111,6 +111,10 @@ For scientific figures, use the adapted paper-figure and figure-spec workflows.
 They preserve measured data and explicit diagram relationships, with a
 [synthetic reproduction](docs/figure-design-demo/README.md) and an offline SVG
 structure checker. External figure-generation services are optional.
+For native Origin/OriginPro graphs and editable OPJU projects, paper-figure
+also bundles an [optional Windows backend](skills/paper-figure/references/origin-workflow.md).
+It requires a licensed local Origin; portable validation alone does not
+establish native rendering or successful project reopening.
 
 Its core integrity checks are `citation-audit`, `paper-claim-audit`, and
 `experiment-audit`. These specialized workflows require their documented

@@ -18,6 +18,14 @@ explanatory; adapted implementations are identified separately below.
 
 ## Standalone adaptations
 
+The optional Origin backend in `paper-figure` adapts
+`jiahehu2000-lgtm/origin-scientific-plotting`, copyright (c) 2026 Jiahe Hu,
+MIT License, pinned to commit `631832592d5a21177e14b23d2338aab2ea4973a6`.
+Its [license](paper-figure/scripts/origin/LICENSE.upstream) and
+[provenance](paper-figure/scripts/origin/UPSTREAM.json) travel with the skill.
+Athena's portable tests do not inherit the upstream author's native Origin
+or Office verification. Origin itself requires a separate software license.
+
 `arxiv` is an Athena adaptation of the ARIS skill and helper, pinned to commit
 `f76ec8d6b77792e2242cca049e08d0cbb7d54e19`. Its installed folder includes the
 Python helper, upstream MIT license, and [provenance record](arxiv/references/provenance.json).

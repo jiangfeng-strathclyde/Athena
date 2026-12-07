@@ -35,3 +35,8 @@ top-journal acceptance or superior aesthetics.
 Methods are attributed in each skill's references. No PaperBanana,
 AutoFigure, FigureFirst or other external implementation is installed by
 this demonstration.
+
+For the optional native Origin backend, see the [Origin reproduction](origin/README.md).
+It preserves the distinction between portable validation, connection checks,
+native OPJU/data checks and final rendered review. It never substitutes a
+Matplotlib figure for a requested native Origin deliverable.

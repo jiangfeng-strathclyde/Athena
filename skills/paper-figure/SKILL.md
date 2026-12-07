@@ -1,6 +1,6 @@
 ---
 name: paper-figure
-description: "Create or revise data-driven scientific plots and multi-panel manuscript figures. Use for paper figures, paired comparisons, uncertainty displays, figure assembly, or 科研作图. Preserve measured values and deliver reproducible, editable artifacts."
+description: "Create or revise scientific plots and multi-panel figures, including native Origin/OriginPro graphs and editable OPJU projects on Windows. Use for paper figures, paired comparisons, uncertainty displays, Origin plotting or 科研作图. Preserve measured values and reproducible sources."
 license: MIT
 ---
 
@@ -48,6 +48,10 @@ or statistical significance from summary values.
 
 Use the user's chosen toolchain, or a suitable available plotting tool.
 Keep an existing project's backend unless a change is requested or necessary.
+When Origin, OriginPro or editable OPJU is requested, read the bundled
+[Origin workflow](references/origin-workflow.md). It includes a native COM
+backend, input validation, saved-project checks and explicit unavailable states.
+Do not substitute another renderer and describe its output as an Origin graph.
 Read values from files and save a runnable plotting script. If the required
 runtime is unavailable, state the missing prerequisite and continue useful
 planning or inspection. Never describe an unrun script as a completed figure.

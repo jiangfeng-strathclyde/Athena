@@ -154,3 +154,10 @@ python scripts/check_skill_dependencies.py --skill paper-figure --skill figure-s
 See [the synthetic reproduction](figure-design-demo/README.md) for actual SVG,
 PDF and PNG generation. Renderer inspection and numerical reproduction are
 separate checks. External image models and journal acceptance were not tested.
+
+The optional paper-figure Origin backend includes strict data validation and
+copied-install tests, and distinguishes a missing runtime from native success.
+Run the [Origin reproduction](figure-design-demo/origin/README.md) and read its
+manifest. The integration host had no Origin installation; native drawing,
+OPJU reopen checks and final export review are not claimed as passed there.
+Workflow tests using doubles verify failure/reporting behavior only.
