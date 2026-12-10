@@ -143,6 +143,10 @@ and the input file hash. Missing or duplicate pairs stop the calculation.
 - [Understand the evidence rules](docs/DISTILLED_PUBLIC.md) — how Athena avoids unsupported claims
 - [Add a skill](CONTRIBUTING.md) — contribute a reusable research workflow
 
+## Companion Repository
+
+- [**IEEE-Transactions-Writing-Guide**](https://github.com/jiangfeng-strathclyde/IEEE-Transactions-Writing-Guide) — An empirical, bilingual (English / 简体中文) writing guide covering **all 116 IEEE Transactions**, distilled from 12,716 open-access papers and 112 unbiased Crossref baselines (venue routing tables, structural benchmarks, vector color palettes, LaTeX skeletons, and pre-submission checklists).
+
 ## Principles
 
 - Never fabricate results or citations.
