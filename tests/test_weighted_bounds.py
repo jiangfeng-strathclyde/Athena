@@ -17,7 +17,7 @@ class BoundsTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
         root = Path(tmp.name)
-        name = "research-identifiability"
+        name = "research-integrity-pipeline"
         install_athena.install(root, False, install_athena.select_skills([name]))
         cls.script = root / name / "scripts/weighted_bounds.py"
         cls.data = root / "data.csv"

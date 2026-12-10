@@ -8,8 +8,9 @@ license: MIT
 
 Start from the researcher's method and communicative purpose. Identify the
 entities, boundaries, evidence and relations that must survive every revision.
-Quantitative results should be plotted from data, using paper-figure if
-available. A data-bearing panel must not be recreated as decorative artwork.
+Quantitative results (including partial-identification bounds and rival contrasts)
+should be plotted from data using `paper-figure` if available. A data-bearing
+panel must not be recreated as decorative artwork.
 
 ## Make the scientific structure explicit
 
@@ -45,7 +46,9 @@ automatically lay out arbitrary JSON.
 Reuse an appropriate author reference or compare genuinely different layouts
 when a complex figure needs it. Preserve the same scientific structure in
 each candidate. Choose a reading order that exposes the central contribution
-and its controls. Label feedback and optional branches.
+and its controls. Label feedback and optional branches. Keep multi-module
+blueprints concise (typically ≤ 3 directions/modules per page in review
+venues) so labels and equations stay readable at print size.
 
 Use an available deterministic vector tool, or author SVG directly.
 An installed renderer can be used after checking its actual supported schema.

@@ -13,6 +13,13 @@ identify what the researcher wants to change. Check against the method text
 when it is available. A disagreement between text and figure requires a
 scientific decision, not an automatic aesthetic correction.
 
+Avoid over-packing a single schematic page: for multi-direction architecture
+or pipeline blueprints in review/domain venues, cap each figure at ≤ 3
+modules/directions per page (splitting larger layers into Layer A / Layer B)
+so labels, equations and arrows remain readable at final print scale. Where
+a card represents a physical signal, distribution, graph, or decision loss,
+prefer concise embedded vector micro-visuals over flat text-only boxes.
+
 ## Learn from references selectively
 
 A reference can suggest a left-to-right pipeline, nested scales, a central

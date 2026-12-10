@@ -6,25 +6,24 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT"></a>
-  <img src="https://img.shields.io/badge/research_skills-110-blue.svg" alt="110 research skills">
+  <img src="https://img.shields.io/badge/research_skills-109-blue.svg" alt="109 research skills">
   <a href="docs/CLONE_PROTOCOL.md"><img src="https://img.shields.io/badge/evidence-first-2dd4bf.svg" alt="Evidence first"></a>
 </p>
 
-**Athena** is an open-source research copilot. Tell it what you want to accomplish; it selects the right skills, proposes a plan, and checks the evidence before it writes conclusions.
+**Athena** is an open-source research copilot. Tell it what you want to accomplish; it checks the evidence, tests rival explanations, builds reproducible figures, and keeps every claim tied to verifiable sources.
 
-## Get started on your platform
+---
 
-Choose the setup that matches where you work:
+## Get started in 60 seconds
 
-- **Local agents:** install research skills in Claude Code, Cursor,
-  GitHub Copilot, Gemini CLI, Codex, or another compatible `SKILL.md` host.
-- **Web or mobile chat:** use the [chat setup below](#web-or-mobile-chat) in
-  ChatGPT, Claude, Gemini, DeepSeek, Qwen, or another text-chat app.
+Choose the setup that matches how you work with AI:
 
-### Local agents: install once
+- **Local AI agents (recommended):** install Athena skills once for Claude Code, Cursor, GitHub Copilot, Gemini CLI, Codex, Antigravity, or any `SKILL.md`-compatible host.
+- **Web or mobile chat:** copy a single prompt loader into ChatGPT, Claude, Gemini, DeepSeek, or Qwen ([jump to chat setup](#2-web-or-mobile-chat)).
 
-With Git and Python 3.10 or newer installed, run these commands in PowerShell on Windows
-or a terminal on macOS/Linux:
+### 1. Local agents: install once
+
+With Git and Python 3.10+ installed, run in PowerShell (Windows) or Terminal (macOS/Linux):
 
 ```bash
 git clone https://github.com/jiangfeng-strathclyde/Athena.git
@@ -32,101 +31,110 @@ cd Athena
 python scripts/install_athena.py --auto
 ```
 
-If Python 3 is available as `py -3` on Windows or `python3` on macOS/Linux,
-use that in place of `python`. Automatic setup configures the shared local
-skills directory, plus Claude Code's directory if detected. Other supported
-local agents can use the shared directory without duplicate native copies.
-To select one agent instead, replace the last command with:
+> Use `py -3` on Windows or `python3` on macOS/Linux if `python` is not mapped to Python 3. Automatic setup configures the shared local skills directory (`~/.agents/skills`), plus Claude Code if detected.
 
-| Your agent | Install command |
+Or target a specific agent:
+
+| Your AI agent | Install command |
 |---|---|
 | Claude Code | `python scripts/install_athena.py --agent claude-code` |
 | Cursor | `python scripts/install_athena.py --agent cursor` |
 | GitHub Copilot | `python scripts/install_athena.py --agent copilot` |
 | Gemini CLI | `python scripts/install_athena.py --agent gemini` |
-| Codex / shared local skills directory | `python scripts/install_athena.py --agent universal` |
-| Another `SKILL.md` host | `python scripts/install_athena.py --target /path/to/skills` |
+| Codex / Antigravity / shared local directory | `python scripts/install_athena.py --agent universal` |
+| Custom `SKILL.md` directory | `python scripts/install_athena.py --target /path/to/skills` |
 
-Start a new agent session. The catalog contains 110 skills; the installer
-selects 107 by default and excludes three that require explicit review and
-authorization. Compatible hosts discover installed skills and load relevant
-instructions on demand. Check the host's skill list to confirm discovery. These local files
-are separate from web accounts and remote or cloud sessions.
-
-For a smaller start, install only the self-contained research entry point:
+**Recommended lightweight start (zero API keys, passes `--strict-packaging`):** install Athena's **3-skill self-contained core** for evidence verification, identifiability, and scientific figures:
 
 ```bash
-python scripts/install_athena.py --agent universal --skill research-integrity-pipeline --strict-packaging
+python scripts/install_athena.py --agent universal \
+  --skill research-integrity-pipeline \
+  --skill paper-figure \
+  --skill figure-spec \
+  --strict-packaging
 ```
 
-Choose either this minimal route or the collection install above. Add
-`--dry-run` to preview an installation without writing files. See
-[update and recovery instructions](docs/INSTALL_ONCE.md#update-an-existing-installation)
-if the skills are already installed.
+Start a new agent session so your host discovers the installed skills. The full catalog contains **109 research skills**; `--auto` installs 106 by default and skips three that require explicit review and authorization. Add `--dry-run` to preview without writing files, or see [update and recovery instructions](docs/INSTALL_ONCE.md#update-an-existing-installation).
 
-**Availability is not the same as readiness.** Many mirrored skills reference
-upstream support files or host-specific tools that are not bundled here.
-Start with `research-integrity-pipeline` for source-backed checks and its
-bundled offline paired-results calculator;
-specialized audits may need additional setup. Run
-`python scripts/check_skill_dependencies.py` for a static packaging report.
-See [what has been tested](docs/VALIDATION.md).
+**Availability is not the same as readiness.** Many mirrored skills reference upstream support files or host-specific tools that are not bundled here. Run `python scripts/check_skill_dependencies.py` for a static packaging report, and see [what has been tested](docs/VALIDATION.md).
 
-### Web or mobile chat
+### 2. Web or mobile chat
 
-No terminal is needed for this route:
+No terminal or installation is required:
 
 1. Open the [Lite Loader](clone-kit/LOADER_LITE.md).
-2. Copy the text inside its code block and replace `<your goal>` with your task.
-3. Paste it into a new chat and provide the draft, data, or other material needed.
+2. Copy the prompt inside its code block and replace `<your goal>` with your task.
+3. Paste it into a new chat alongside your draft, table, or data.
 
-This provides Athena's core research workflow as a prompt, rather than
-installing the 110-skill library. Repeat it in new chats, or save it in a
-project or custom assistant's instructions if your app supports that feature.
-Browsing, file handling, and code execution depend on the app you use.
+For hosts that support plugin installation, see the [platform setup guide](docs/INSTALL_ONCE.md).
 
-For hosts that support plugin installation, this repository also includes a
-plugin package. See the [platform setup guide](docs/INSTALL_ONCE.md) for
-plugin prerequisites, installation directories, verification, and updates.
+### 3. Call it with normal language
 
-### Ask normally
+Once installed, you do **not** need to memorize scripts or flags — just describe what you need:
 
-After either setup, describe the outcome you want:
+- `Check whether the numerical claims in my draft match my raw CSV.`
+- `Could a confounder or selection bias reproduce these exact numbers? Construct a counterexample, compute bounds, and pick the cheapest discriminating experiment.`
+- `Redesign Figure 3 with paper-figure: single-focus layout, show structural bounds separately from 95% CI, use a colorblind-safe palette, and verify every number from the CSV.`
+- `Plot this CSV natively in OriginPro and export an editable OPJU project + vector PDF.`
+- `Turn this method pipeline into an editable SVG diagram and audit every node and causal arrow.`
 
-- `Check whether the numerical claims in my draft are supported.`
-- `Plan a literature review on flood mapping with satellite imagery.`
-- `Help me design a reproducible ablation study.`
+---
 
-## What Athena does
+## Core Self-Contained Suite (Verify → Plot → Diagram)
+
+Three zero-API, offline-verifiable skills cover the full loop from **evidence & identifiability** to **publication figures** and **editable schematics**:
+
+| Skill | What it does | Bundled offline tools | Guides |
+|---|---|---|---|
+| **[`research-integrity-pipeline`](skills/research-integrity-pipeline/SKILL.md)** | Audit claims, citations, and paired CSV runs; test competing explanations; construct observation-preserving counterexamples; compute exact partial-identification / sensitivity bounds; find cheapest discriminating experiments. | 100% Python stdlib (`paired_summary.py`, `identify.py`, `weighted_bounds.py`, `check_coverage.py`) | [Counterexamples](skills/research-integrity-pipeline/references/identification.md) · [Panel checker](skills/research-integrity-pipeline/references/panels.md) · [Worked case](skills/research-integrity-pipeline/references/investigation.md) |
+| **[`paper-figure`](skills/paper-figure/SKILL.md)** | Build reproducible, single-focus-first scientific plots (structural bounds vs. 95% CI, sensitivity breakdown curves, Cleveland dumbbells, Crameri heatmaps) and **native Windows Origin / OriginPro (`OPJU`)** graphs. | Unified pure-matplotlib kit (`pub_plot_kit.py`) + Windows Origin COM backend (`origin_plot.py`, `plot_spec.py`) | [Design & assembly](skills/paper-figure/references/design-and-assembly.md) · [Visual craft & idioms](skills/paper-figure/references/visual-craft-and-idioms.md) · [Origin workflow](skills/paper-figure/references/origin-workflow.md) |
+| **[`figure-spec`](skills/figure-spec/SKILL.md)** | Author editable vector architecture, workflow, and mechanism SVGs from an explicit JSON relationship record so labels and arrows never silently drift. | 100% Python stdlib SVG structural auditor (`audit_svg.py`) | [Design & revision](skills/figure-spec/references/design-and-revision.md) · [Demo](docs/figure-design-demo/README.md) |
+
+> **Honest boundaries:** External image-generation APIs are optional and never required. Native Origin rendering requires a licensed local Origin installation on Windows (`--validate-only` validates specs offline without claiming native rendering). Automated geometry/SVG checks never substitute for opening the exported figure at print size and checking the science.
+
+**Run the offline checks locally:**
+
+```bash
+# 1. Exact identifiability & cheapest discriminating experiment checker (stdlib only)
+python skills/research-integrity-pipeline/scripts/identify.py skills/research-integrity-pipeline/examples/worlds.json
+
+# 2. Exact weighted interval & threshold bound calculator (stdlib only)
+python skills/research-integrity-pipeline/scripts/weighted_bounds.py skills/research-integrity-pipeline/examples/intervals.csv 3
+
+# 3. 4-panel identifiability & publication plotting showcase (numpy + matplotlib)
+python skills/paper-figure/scripts/pub_plot_kit.py --demo pub_plot_demo.png
+
+# 4. Validate native OriginPro figure spec without launching Origin
+python skills/paper-figure/scripts/origin/origin_plot.py --spec docs/figure-design-demo/origin/figures.json --validate-only
+
+# 5. Synthetic figure + editable SVG relationship audit demo
+python docs/figure-design-demo/generate.py --output /tmp/athena-figure-review
+```
+
+---
+
+## Full research lifecycle & integrity guardrails
+
+Athena covers the end-to-end research chain across **109 reusable skills**. Because **availability is not the same as readiness**, the table below separates checks that run **100% offline out of the box** from specialized workflows that require live web access, local software, or external reviewer backends:
+
+| Research stage | Representative skills | Integrity guardrail | Readiness |
+|---|---|---|---|
+| **1. Literature & Knowledge** | `arxiv`, `openalex`, `semantic-scholar`, `research-lit`, `research-wiki` | Primary metadata lookup, DOI/version tracking, reading provenance | Bundled read-only helpers (`arxiv`, `openalex`, `semantic-scholar`); live search requires network |
+| **2. Ideation & Study Design** | `idea-discovery`, `novelty-check`, `research-refine`, `experiment-plan`, `ablation-planner` | Separate prespecified protocols from post-hoc exploration; explicit comparators & rivals | Instruction workflows (external search/reviewers optional) |
+| **3. Verification, Counterexamples & Identifiability** | **`research-integrity-pipeline`**, `result-to-claim`, `proof-checker`, `lean-formalize` | Recompute all paired runs (no cherry-picking), construct observation-preserving counterexamples, derive exact weighted/Manski bounds, find cheapest discriminating panels | **Bundled 100% offline** (`paired_summary.py`, `identify.py`, `weighted_bounds.py`, `check_coverage.py`) |
+| **4. Scientific Figures & Diagrams** | **`paper-figure`**, **`figure-spec`**, `data-profile-and-plot` | Plot directly from frozen source files, separate structural bounds from 95% CI, single-focus-first layout, audit SVG node/edge relations | **Bundled offline** (`pub_plot_kit.py`, `audit_svg.py`, `origin_plot.py --validate-only`); native `OPJU` needs licensed Windows Origin |
+| **5. Drafting & Submission Audits** | `academic-paper-narrative`, `paper-writing`, `ml-paper-writing`, `citation-audit`, `paper-claim-audit`, `experiment-audit` | Tie claims to verified locators; verify citations against primary sources; zero-context claim/experiment audits | Writing guides bundled; independent cross-model audits (`citation-audit`, `paper-claim-audit`, `experiment-audit`) require configured external reviewer backends & primary-source access |
+| **6. Rebuttal & Dissemination** | `rebuttal`, `explorable-paper`, `paper-slides`, `grant-proposal`, `patent-pipeline` | Keep every rebuttal number grounded in raw outputs; preserve reproducible sources | Instruction workflows; external LaTeX/venue tools depend on host |
+
+> **Honest integrity boundary:** Skills and scripts cannot *guarantee* scientific truth by themselves—they make fabrication, selective reporting, denominator mixing, unverified citations, and visual distortion harder to miss and easier to audit. Final responsibility, rendered-figure inspection, and independent peer review always remain with the researcher.
 
 | You provide | Athena adds | You receive |
 |---|---|---|
 | A research goal | The relevant skills and an ordered plan | A workflow you can inspect before execution |
-| Drafts, data, or results | Evidence and consistency checks | Claims tied to reproducible sources |
+| Drafts, data, or results | Evidence, counterexample, and consistency checks | Claims tied to reproducible sources |
 | Your constraints | Explicit trade-offs and approval points | Work that stays under your control |
 
-Athena includes **110 reusable research skills** for literature review, experiment design, scientific writing, explorable papers, figures, citation checks, rebuttals, patents, grants, and more.
-
-For scientific figures, use the adapted paper-figure and figure-spec workflows.
-They preserve measured data and explicit diagram relationships, with a
-[synthetic reproduction](docs/figure-design-demo/README.md) and an offline SVG
-structure checker. External figure-generation services are optional.
-For native Origin/OriginPro graphs and editable OPJU projects, paper-figure
-also bundles an [optional Windows backend](skills/paper-figure/references/origin-workflow.md).
-It requires a licensed local Origin; portable validation alone does not
-establish native rendering or successful project reopening.
-
-Its core integrity checks are `citation-audit`, `paper-claim-audit`, and
-`experiment-audit`. These specialized workflows require their documented
-support files and reviewer backends; their presence in the catalog is not a
-claim that those dependencies have been installed.
-
-Could two explanations reproduce every observation and still imply
-different effects? Use [research-identifiability](skills/research-identifiability/SKILL.md)
-to [construct and check a counterexample](skills/research-identifiability/references/identification.md),
-bound what is identifiable and choose a discriminating experiment.
-For a small finite set of scenarios, the [offline checker](skills/research-identifiability/references/panels.md)
-finds the cheapest fixed measurement sets that settle the question.
+---
 
 ## See the difference
 
@@ -148,14 +156,16 @@ To inspect individual pairs and input provenance with the reusable helper:
 python skills/research-integrity-pipeline/scripts/paired_summary.py docs/demo_assets/demo_results.csv --metric miou --baseline baseline --candidate ours --unit percentage-points
 ```
 
-It reports all paired differences, their mean and sample standard deviation,
-and the input file hash. Missing or duplicate pairs stop the calculation.
+It reports all paired differences, their mean and sample standard deviation, and the input file hash. Missing or duplicate pairs stop the calculation.
+
+---
 
 ## Explore
 
 - [Start here](docs/START_HERE.md) — a guided first session
 - [Install once](docs/INSTALL_ONCE.md) — keep Athena available across conversations
-- [Browse the skill map](docs/SKILL_COVERAGE.md) — see what Athena can do
+- [Browse the skill map](docs/SKILL_COVERAGE.md) — see all 109 research skills
+- [Scientific figure workflow demo](docs/figure-design-demo/README.md) — synthetic data + editable SVG audit reproduction
 - [Explore a synthetic damped oscillator](https://jiangfeng-strathclyde.github.io/Athena/examples/damped-oscillator.html) — an interactive, paper-free teaching case with explicit assumptions
 - [Understand the evidence rules](docs/DISTILLED_PUBLIC.md) — how Athena avoids unsupported claims
 - [Add a skill](CONTRIBUTING.md) — contribute a reusable research workflow

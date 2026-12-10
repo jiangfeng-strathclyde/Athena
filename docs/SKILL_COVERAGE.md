@@ -1,6 +1,6 @@
 # Skill coverage
 
-The live catalog has 110 skills. The [research methods skill](../skills/research-identifiability/SKILL.md) covers competing explanations, counterexamples, identifiability and experimental choice. Offline checks cover weighted bounds, finite searches and fixed measurement panels.
+The live catalog has 109 skills. The unified [research integrity and identifiability pipeline](../skills/research-integrity-pipeline/SKILL.md) covers evidence audits, competing explanations, counterexamples, identifiability bounds and experimental choice. Offline checks cover paired summaries, weighted bounds, finite searches and fixed measurement panels.
 
 > Snapshot:2026-11-09。Permission and signature [`../skills/NOTICE.md`](../skills/NOTICE.md)；
 > Only non-recorded entries listed are available. [`../clone-kit/SKILL_QUEUE.md`](../clone-kit/SKILL_QUEUE.md)。

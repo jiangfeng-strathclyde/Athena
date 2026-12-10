@@ -1,6 +1,13 @@
 # Designing the figure before polishing it
 
-## Reference-guided composition
+## Single-focus first and reference-guided composition
+
+Default to **one spacious, single-focus figure** unless multiple panels share
+a physical coordinate axis, form a homogeneous small-multiples grid, or are
+dictated by a strict venue figure cap. Avoid mechanically repeating "(a) left
+schematic + (b) right data chart" across a manuscript; in review and domain
+journals, keep heterogeneous composites to ≤ 2 panels so labels and equations
+remain legible at final print size.
 
 Use reference figures to understand layout and visual grammar. Prefer an
 author-provided reference or a small set of relevant, accessible examples.
@@ -25,9 +32,14 @@ not mandatory panel positions. Remove a redundant metric when it adds no
 evidence. Preserve a negative control even if it is visually less attractive.
 
 For paired experiments, retain pairing through filtering and aggregation.
-Show differences when they answer the question more directly than separated
-group summaries. Label whether an interval is SD, SE, a confidence interval or
-a posterior interval. Its unit must match the independent sample structure.
+Show differences or Cleveland dumbbells when they answer the question more
+directly than separated group summaries. Label whether an interval is SD, SE,
+a confidence interval, a posterior interval, or a **structural
+partial-identification bound** (visually distinct from finite-sample noise;
+coordinate with `research-integrity-pipeline` for bound derivations). Its unit
+must match the independent sample structure. Physically partition incompatible
+evaluation protocols or denominators rather than pooling them on one unbroken
+axis, and mark structural zeros (`n = 0`) and right-censored windows explicitly.
 
 A diagram arrow can imply causation. Label an untested link as proposed,
 or use a distinct line style with an explicit legend. An association plot

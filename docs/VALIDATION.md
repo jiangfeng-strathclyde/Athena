@@ -30,8 +30,7 @@ python scripts/check_skills_quality.py
 python docs/demo_assets/verify_demo.py
 python scripts/check_skill_dependencies.py
 python scripts/check_skill_dependencies.py --skill research-integrity-pipeline --strict
-python scripts/check_skill_dependencies.py --skill research-identifiability --strict
-python skills/research-identifiability/scripts/weighted_bounds.py skills/research-identifiability/examples/intervals.csv -1/2
+python skills/research-integrity-pipeline/scripts/weighted_bounds.py skills/research-integrity-pipeline/examples/intervals.csv -1/2
 python scripts/check_skill_dependencies.py --skill arxiv --strict
 python scripts/check_skill_dependencies.py --skill openalex --skill semantic-scholar --skill academic-paper-narrative --strict
 python skills/research-integrity-pipeline/scripts/paired_summary.py docs/demo_assets/demo_results.csv --metric miou --baseline baseline --candidate ours --unit percentage-points
@@ -53,14 +52,14 @@ values. It does not infer valid experimental pairing or test significance.
 ## Research reasoning check
 
 Ask whether two mechanisms can reproduce the same observed distribution
-while implying different effects. The [practice example](../skills/research-identifiability/references/identification.md)
+while implying different effects. The [practice example](../skills/research-integrity-pipeline/references/identification.md)
 reconstructs every joint cell and derives attainable bounds. Check that a
 review distinguishes separating a pair from resolving the full class.
 
 For an independent finite example run
 
 ```sh
-python skills/research-identifiability/scripts/identify.py skills/research-identifiability/examples/worlds.json
+python skills/research-integrity-pipeline/scripts/identify.py skills/research-integrity-pipeline/examples/worlds.json
 ```
 
 Expect one failed slope, four survivors and two cheapest designs of cost 3.
@@ -82,7 +81,7 @@ Also check the [weighted bounds tests](../tests/test_weighted_bounds.py).
 
 ### Optional finite search check
 
-Install only `research-identifiability` into a temporary skills directory.
+Install only `research-integrity-pipeline` into a temporary skills directory.
 In a fresh session, point the host to the installed skill and ask:
 
 > Read examples/candidates.csv and examples/outcomes.csv. The customer wants both the
@@ -92,7 +91,7 @@ In a fresh session, point the host to the installed skill and ask:
 Expect a minimum of 3, witnessed by B. C can change the list of ties.
 D is missing but more expensive. The full customer request remains open.
 Check the tool trace before reporting that the host ran the helper.
-See the [input contract](../skills/research-identifiability/references/coverage.md)
+See the [input contract](../skills/research-integrity-pipeline/references/coverage.md)
 and the [installed-copy tests](../tests/test_search_coverage.py).
 
 ## Recommended first use
@@ -139,7 +138,7 @@ from model-driven acceptance; no authenticated model calls run in CI.
 - Review remaining mirrored instructions for translation quality and host-specific assumptions.
 - Resolve the recorded upstream license-metadata discrepancy before broadening that mirror.
 
-Keep those limitations visible when describing the 110-skill catalog.
+Keep those limitations visible when describing the 109-skill catalog.
 
 ## Scientific figure adaptation
 

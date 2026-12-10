@@ -18,9 +18,9 @@ class CoverageTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(temp.cleanup)
         target = Path(temp.name) / "skills"
-        selected = install_athena.select_skills(["research-identifiability"])
+        selected = install_athena.select_skills(["research-integrity-pipeline"])
         install_athena.install(target, False, selected)
-        cls.folder = target / "research-identifiability"
+        cls.folder = target / "research-integrity-pipeline"
         cls.script = cls.folder / "scripts" / "check_coverage.py"
         spec = importlib.util.spec_from_file_location("coverage_helper", cls.script)
         cls.helper = importlib.util.module_from_spec(spec)
