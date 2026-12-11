@@ -1,0 +1,42 @@
+{
+  "source": "https://github.com/jiahehu2000-lgtm/origin-scientific-plotting",
+  "commit": "631832592d5a21177e14b23d2338aab2ea4973a6",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2026 Jiahe Hu",
+  "reviewed": "2026-12-07",
+  "upstream_files": [
+    {
+      "path": "LICENSE",
+      "git_blob_sha": "90dda9743c0dad73eb48dc851b26b141d2a3004d"
+    },
+    {
+      "path": "skills/origin-scientific-plotting/scripts/origin_plot.py",
+      "git_blob_sha": "46c7da93dacb5900937ba8fe57e1fb8da331d7bf"
+    },
+    {
+      "path": "skills/origin-scientific-plotting/scripts/plot_spec.py",
+      "git_blob_sha": "4b28cb07e889d91a5cd35ecbef996f7055351f0e"
+    },
+    {
+      "path": "skills/origin-scientific-plotting/requirements.txt",
+      "git_blob_sha": "3a56d808fe599fdb281519267b5a7569ee7afc9a"
+    },
+    {
+      "path": "examples/figures.json",
+      "git_blob_sha": "9a4aa5c9df8ddb5d019b49cd8954cc6f4ba3ea82"
+    },
+    {
+      "path": "examples/response.csv",
+      "git_blob_sha": "58e23a257dc09b8bdef71a2a0891d8bfdf5b98b7"
+    }
+  ],
+  "adaptation": [
+    "Bundle native drawing and validation inside paper-figure; no separate MCP or Office/OLE dependency.",
+    "Validate unknown options, CSV row widths, clipping/error extents and unsupported bar compositions.",
+    "Use stable row normalization for large finite count totals.",
+    "Make doctor non-launching by default and make explicit probes distinguish connection from native drawing.",
+    "Support an isolated installed CLI and preserve partial native-check results with visual review pending.",
+    "Report unavailable runtime and cleanup failures explicitly."
+  ],
+  "validation_boundary": "Upstream native results are not Athena native verification. Athena portable tests and test doubles do not certify licensed Origin/Office behavior."
+}

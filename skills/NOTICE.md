@@ -10,12 +10,21 @@ Skills in this repository retain their original attribution and license notices.
 - **Orchestra Research · AI-Research-SKILLs 1.4.0**
   <https://www.npmjs.com/package/@orchestra-research/ai-research-skills>
   Copyright (c) 2025 Claude AI Research Skills Contributors. The upstream evidence contains a license inconsistency: its README and LICENSE say MIT, while `package.json` says ISC. This repository preserves the upstream LICENSE and records the inconsistency in [`TRANSPARENCY_LOG.md`](../docs/TRANSPARENCY_LOG.md).
+- **Identifiability, counterexample & discriminating-design modules (merged into `research-integrity-pipeline` and `paper-figure`)** — original MIT-licensed community contribution. Its worked examples are synthetic; method references are linked in the skills.
 - **Eight original research skills** — `academic-paper-narrative`, `research-integrity-pipeline`, `explorable-paper`, `skill-evolution-manager`, `patent-disclosure-drafter`, `remote-sensing-workbench`, `data-profile-and-plot`, and `lit-reading-assignment`; Copyright (c) 2026 Athena contributors, MIT License.
 
 The full permissions are defined by each upstream license. Mirror notes are
 explanatory; adapted implementations are identified separately below.
 
 ## Standalone adaptations
+
+The optional Origin backend in `paper-figure` adapts
+`jiahehu2000-lgtm/origin-scientific-plotting`, copyright (c) 2026 Jiahe Hu,
+MIT License, pinned to commit `631832592d5a21177e14b23d2338aab2ea4973a6`.
+Its [license](paper-figure/scripts/origin/LICENSE.upstream) and
+[provenance](paper-figure/scripts/origin/UPSTREAM.json) travel with the skill.
+Athena's portable tests do not inherit the upstream author's native Origin
+or Office verification. Origin itself requires a separate software license.
 
 `arxiv` is an Athena adaptation of the ARIS skill and helper, pinned to commit
 `f76ec8d6b77792e2242cca049e08d0cbb7d54e19`. Its installed folder includes the

@@ -11,6 +11,7 @@ or report them when unavailable, and never fabricate a result.
 | User goal | Suggested skill chain | Main output |
 |---|---|---|
 | Write a paper | research-lit → novelty-check → experiment-plan → paper-plan → paper-write → paper-figure → citation-audit + paper-claim-audit + experiment-audit | Submission draft and audit trail |
+| Can different explanations fit the same observations? What is identifiable and which experiment could distinguish them? | research-integrity-pipeline → result-to-claim or experiment-plan as needed | Checked counterexample or identification argument, bounds and a discriminating measurement or stopping reason |
 | Verify claims or numbers | paper-claim-audit → independent recomputation → costed correction list | Claim-to-evidence table |
 | Respond to reviewers | rebuttal → resubmit-pipeline | Response letter and change log |
 | Build a survey or reading list | arxiv / semantic-scholar / openalex → research-lit → comm-lit-review | Structured bibliography and reading order |
@@ -18,6 +19,7 @@ or report them when unavailable, and never fabricate a result.
 | Run experiments | experiment-plan → run-experiment / experiment-queue → monitor-experiment → analyze-results → result-to-claim | Results dashboard and supported claims |
 | Develop a proof | formula-derivation → proof-writer → proof-checker → optional lean-formalize | Assumptions, derivation, and verification |
 | Prepare a talk or poster | paper-slides / paper-talk → slides-polish (ext) → paper-poster-html | Slides, notes, or poster |
+| Design or revise scientific figures | paper-figure for measured panels and requested native Origin/OPJU; figure-spec for editable diagrams; combine sources for multi-panel figures | Reproducible plots, editable source, native checks where available, relationship check and final-size review |
 | Build an explorable paper | explorable-paper → research-integrity-pipeline | Offline interactive HTML, provenance note, and validation report |
 | Prepare a patent or grant | invention-structuring → claims-drafting → specification-writing → jurisdiction-format; grant-proposal | Application draft |
 
@@ -45,7 +47,7 @@ or report them when unavailable, and never fabricate a result.
 | Compute resources | vast-gpu (ext), serverless-modal (ext), qzcli (ext), system-profile |
 | Remote sensing and field observation | remote-sensing-workbench, clip, segment-anything-model, sentence-transformers |
 | Interpretability | transformer-lens-interpretability |
-| Analysis and claim support | analyze-results, result-to-claim (ext), ablation-planner, experiment-audit, excel-formula, data-profile-and-plot, evaluating-llms-harness, weights-and-biases, tensorboard |
+| Analysis and claim support | research-integrity-pipeline, analyze-results, result-to-claim (ext), ablation-planner, experiment-audit, excel-formula, data-profile-and-plot, evaluating-llms-harness, weights-and-biases, tensorboard |
 | Academic writing | paper-plan, paper-write, paper-writing, writing-systems-papers, specification-writing, academic-paper-narrative, ml-paper-writing |
 | Figures and diagrams | paper-figure, figure-spec, mermaid-diagram, paper-illustration (ext), paper-illustration-image2 (ext), pixel-art, data-profile-and-plot |
 | Interactive research articles | explorable-paper, render-html, research-integrity-pipeline |

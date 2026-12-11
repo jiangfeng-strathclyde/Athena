@@ -27,6 +27,8 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Check the self-contained research entry point
         run: python scripts/check_skill_dependencies.py --skill research-integrity-pipeline --strict
+      - name: Check the self-contained scientific figure workflows
+        run: python scripts/check_skill_dependencies.py --skill paper-figure --skill figure-spec --strict
       - name: Check standalone literature adaptations and narrative references
         run: python scripts/check_skill_dependencies.py --skill arxiv --skill openalex --skill semantic-scholar --skill academic-paper-narrative --strict
       - name: Report catalog packaging gaps (informational, not a runtime certification)
